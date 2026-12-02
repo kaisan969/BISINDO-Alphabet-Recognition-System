@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISINDO Recognition</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <div>
+                <h2>BISINDO</h2>
+                <p>Alphabet Recognition</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Local Recognition System
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">REAL-TIME SIGN LANGUAGE</p>
+
+                <h1>
+                    Kenali Bahasa Isyarat,<br>
+                    <span>Satu Huruf dalam Satu Waktu.</span>
+                </h1>
+
+                <p class="subtitle">
+                    Sistem pengenalan abjad BISINDO menggunakan MediaPipe
+                    dan Machine Learning secara real-time.
+                </p>
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <div class="camera-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Kamera Deteksi</h3>
+                        <p>Posisikan tangan di depan kamera</p>
+                    </div>
+
+                    <span id="cameraStatus" class="camera-label">
+                        OFFLINE
+                    </span>
+                </div>
+
+                <div class="camera-container">
+
+                    <video id="video" autoplay playsinline muted></video>
+
+                    <canvas id="captureCanvas" hidden></canvas>
+
+                    <div id="cameraPlaceholder" class="camera-placeholder">
+                        <div class="camera-icon">◎</div>
+                        <p>Kamera belum diaktifkan</p>
+                        <small>Tekan tombol Mulai Kamera</small>
+                    </div>
+
+                </div>
+
+                <div class="camera-controls">
+                    <button id="startBtn" class="btn-primary">
+                        Mulai Kamera
+                    </button>
+
+                    <button id="stopBtn" class="btn-secondary" disabled>
+                        Matikan Kamera
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="result-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Hasil Pengenalan</h3>
+                        <p>Huruf yang sedang terdeteksi</p>
+                    </div>
+                </div>
+
+                <div class="letter-display">
+                    <span id="detectedLetter">-</span>
+                    <p>HURUF TERDETEKSI</p>
+                </div>
+
+                <div class="confidence-section">
+
+                    <div class="confidence-info">
+                        <span>Tingkat Keyakinan</span>
+                        <strong id="confidence">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="confidenceBar" class="progress-fill"></div>
+                    </div>
+
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="word-section">
+
+                    <div class="word-heading">
+                        <div>
+                            <h3>Penyusunan Kata</h3>
+                            <p>Gabungan huruf hasil deteksi</p>
+                        </div>
+
+                        <span class="word-icon">Aa</span>
+                    </div>
+
+                    <div id="wordDisplay" class="word-display">
+                        Belum ada kata
+                    </div>
+
+                    <div class="word-controls">
+                        <button id="backspaceBtn" class="btn-secondary">
+                            Hapus Huruf
+                        </button>
+
+                        <button id="resetBtn" class="btn-reset">
+                            Reset Kata
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>BISINDO Alphabet Recognition System</p>
+            <span>MediaPipe · OpenCV · Random Forest</span>
+        </footer>
+
+    </main>
+
+    <script src="/static/js/script.js"></script>
+
+</body>
+</html>

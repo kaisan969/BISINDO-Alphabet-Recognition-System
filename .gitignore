@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.vscode/
+dataset/
+models/random_forest_model.pkl
+bisindo dataset/
